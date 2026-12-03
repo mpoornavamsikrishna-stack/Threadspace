@@ -1,10 +1,11 @@
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { resolve, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { loadDatabase, saveDatabase } from './storage.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const dbPath = resolve(root, 'data/db.json');
@@ -15,8 +16,8 @@ const id = (prefix) => `${prefix}-${randomBytes(6).toString('hex')}`;
 const passwordHash = (value, salt = randomBytes(16).toString('hex')) => `${salt}:${scryptSync(value, salt, 32).toString('hex')}`;
 const validPassword = (value, stored) => { const [salt, hash] = stored.split(':'); return !!salt && !!hash && timingSafeEqual(Buffer.from(hash, 'hex'), scryptSync(value, salt, 32)); };
 const now = () => new Date().toISOString();
-async function load() { if (!existsSync(dbPath)) execFileSync(process.execPath, [resolve(root, 'seed.mjs')], { stdio: 'inherit' }); return JSON.parse(await readFile(dbPath, 'utf8')); }
-async function save(db) { await mkdir(dirname(dbPath), { recursive: true }); await writeFile(dbPath, JSON.stringify(db, null, 2)); }
+async function load() { if (!existsSync(dbPath)) execFileSync(process.execPath, [resolve(root, 'seed.mjs')], { stdio: 'inherit' }); return loadDatabase(); }
+async function save(db) { saveDatabase(db); }
 function send(res, status, body, type = 'application/json') { res.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(body) : body); }
 function cookie(req) { const match = (req.headers.cookie || '').match(/ts_session=([^;]+)/); return match?.[1]; }
 function currentUser(req, db) { const uid = sessions.get(cookie(req)); return db.users.find((u) => u.id === uid); }

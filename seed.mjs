@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { saveDatabase } from './storage.mjs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { scryptSync, randomBytes } from 'node:crypto';
@@ -29,6 +29,5 @@ const comments = [
   { id: 'cm-2', postId: 'p-1', parentId: 'cm-1', authorId: 'u-alice', body: 'Exactly. Good error messages are a form of respect.', createdAt: now, deleted: false }
 ];
 const db = { users, communities, memberships, posts, comments, votes: [], bookmarks: [] };
-await mkdir(dirname(dbPath), { recursive: true });
-await writeFile(dbPath, JSON.stringify(db, null, 2));
-console.log(`Seeded ${db.communities.length} communities, ${db.posts.length} posts, and nested discussions into ${dbPath}`);
+saveDatabase(db);
+console.log(`Seeded ${db.communities.length} communities, ${db.posts.length} posts, and nested discussions into SQLite`);
