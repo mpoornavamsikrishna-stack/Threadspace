@@ -28,6 +28,6 @@ const comments = [
   { id: 'cm-1', postId: 'p-1', parentId: null, authorId: 'u-bob', body: 'Visible failure is underrated. It makes the edges of a system legible.', createdAt: now, deleted: false },
   { id: 'cm-2', postId: 'p-1', parentId: 'cm-1', authorId: 'u-alice', body: 'Exactly. Good error messages are a form of respect.', createdAt: now, deleted: false }
 ];
-const db = { users, communities, memberships, posts, comments, votes: [], bookmarks: [] };
+const db = { users, communities, memberships, posts, comments, votes: [], bookmarks: [], notifications: [], reports: [] };
 saveDatabase(db);
 console.log(`Seeded ${db.communities.length} communities, ${db.posts.length} posts, and nested discussions into SQLite`);
