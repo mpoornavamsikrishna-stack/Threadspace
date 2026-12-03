@@ -1,0 +1,153 @@
+{
+  "users": [
+    {
+      "id": "u-alice",
+      "username": "alice",
+      "displayName": "Alice Chen",
+      "bio": "Building kind corners of the internet.",
+      "password": "e7ba5467df6deb9dc5d627931746c6aa:315fcfac373d38d818d5247e9bb76e44500a8a3fbccc9ae0240855636547649d",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    },
+    {
+      "id": "u-bob",
+      "username": "bob",
+      "displayName": "Bob Rivera",
+      "bio": "Curious about tools, cities, and better questions.",
+      "password": "5af67cc92daf142afe3472209179eaf9:360fda48b52333a01802e0ef99f70567376702f9ba6a4416dee3720f9e6de961",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    }
+  ],
+  "communities": [
+    {
+      "id": "c-1",
+      "slug": "signal-garden",
+      "name": "Signal Garden",
+      "description": "A calm place for thoughtful technology conversations.",
+      "rules": "Share sources, name assumptions, and leave room for nuance.",
+      "creatorId": "u-alice",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    },
+    {
+      "id": "c-2",
+      "slug": "tiny-habits",
+      "name": "Tiny Habits",
+      "description": "Small experiments that make ordinary days better.",
+      "rules": "Be specific, be honest, and no shame for missed streaks.",
+      "creatorId": "u-bob",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    },
+    {
+      "id": "c-3",
+      "slug": "field-notes",
+      "name": "Field Notes",
+      "description": "Observations from walks, work, and the wider world.",
+      "rules": "No doxxing. Credit the people and places you write about.",
+      "creatorId": "u-alice",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    },
+    {
+      "id": "c-4",
+      "slug": "maker-table",
+      "name": "Maker Table",
+      "description": "Show what you are making and learn in public.",
+      "rules": "Ask before critiquing. Celebrate useful failures.",
+      "creatorId": "u-bob",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    },
+    {
+      "id": "c-5",
+      "slug": "slow-questions",
+      "name": "Slow Questions",
+      "description": "Big questions, patient discussion, no hot takes required.",
+      "rules": "Assume good faith and steelman before disagreeing.",
+      "creatorId": "u-alice",
+      "createdAt": "2026-12-01T10:33:21.517Z"
+    }
+  ],
+  "memberships": [
+    {
+      "userId": "u-alice",
+      "communityId": "c-1"
+    },
+    {
+      "userId": "u-bob",
+      "communityId": "c-1"
+    },
+    {
+      "userId": "u-bob",
+      "communityId": "c-2"
+    },
+    {
+      "userId": "u-alice",
+      "communityId": "c-3"
+    },
+    {
+      "userId": "u-bob",
+      "communityId": "c-4"
+    },
+    {
+      "userId": "u-alice",
+      "communityId": "c-5"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p-1",
+      "communityId": "c-1",
+      "authorId": "u-alice",
+      "title": "What makes a tool feel trustworthy?",
+      "body": "I keep coming back to the same three signals: it explains its choices, it fails visibly, and it leaves me in control. What signals do you look for?",
+      "url": "",
+      "kind": "text",
+      "createdAt": "2026-12-01T10:33:21.517Z",
+      "updatedAt": "2026-12-01T10:33:21.517Z",
+      "deleted": false
+    },
+    {
+      "id": "p-2",
+      "communityId": "c-2",
+      "authorId": "u-bob",
+      "title": "The two-minute reset that actually stuck",
+      "body": "Before closing my laptop, I write the next physical action on a card. It is tiny, but tomorrow-me always knows where to begin.",
+      "url": "",
+      "kind": "text",
+      "createdAt": "2026-12-01T09:33:21.680Z",
+      "updatedAt": "2026-12-01T10:33:21.517Z",
+      "deleted": false
+    },
+    {
+      "id": "p-3",
+      "communityId": "c-4",
+      "authorId": "u-alice",
+      "title": "A small desk lamp with a big difference",
+      "body": "I built a warm, dimmable lamp from a thrifted shade and a $9 microcontroller. The wiring diagram is in the comments.",
+      "url": "",
+      "kind": "text",
+      "createdAt": "2026-12-01T08:33:21.680Z",
+      "updatedAt": "2026-12-01T10:33:21.517Z",
+      "deleted": false
+    }
+  ],
+  "comments": [
+    {
+      "id": "cm-1",
+      "postId": "p-1",
+      "parentId": null,
+      "authorId": "u-bob",
+      "body": "Visible failure is underrated. It makes the edges of a system legible.",
+      "createdAt": "2026-12-01T10:33:21.517Z",
+      "deleted": false
+    },
+    {
+      "id": "cm-2",
+      "postId": "p-1",
+      "parentId": "cm-1",
+      "authorId": "u-alice",
+      "body": "Exactly. Good error messages are a form of respect.",
+      "createdAt": "2026-12-01T10:33:21.517Z",
+      "deleted": false
+    }
+  ],
+  "votes": [],
+  "bookmarks": []
+}

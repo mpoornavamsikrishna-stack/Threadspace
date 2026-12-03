@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+test('ThreadSpace has a server-rendered no-React entrypoint', async () => { const server = await readFile(resolve(import.meta.dirname, '../server.mjs'), 'utf8'); const html = await readFile(resolve(import.meta.dirname, '../public/index.html'), 'utf8'); assert.match(server, /createServer/); assert.match(html, /ThreadSpace/); assert.doesNotMatch(server + html, /from ['"]react/); });
+test('ThreadSpace documents the hot formula in its API', async () => { const server = await readFile(resolve(import.meta.dirname, '../server.mjs'), 'utf8'); assert.match(server, /Hot = score/); });
