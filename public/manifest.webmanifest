@@ -1,0 +1,10 @@
+{
+  "name": "ThreadSpace",
+  "short_name": "ThreadSpace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#087e8b",
+  "description": "Thoughtful communities and slower conversations.",
+  "icons": []
+}
