@@ -18,7 +18,7 @@ const communities = [
   ['maker-table', 'Maker Table', 'Show what you are making and learn in public.', 'Ask before critiquing. Celebrate useful failures.', 'u-bob'],
   ['slow-questions', 'Slow Questions', 'Big questions, patient discussion, no hot takes required.', 'Assume good faith and steelman before disagreeing.', 'u-alice']
 ].map(([slug, name, description, rules, creatorId], index) => ({ id: `c-${index + 1}`, slug, name, description, rules, welcome: `Welcome to ${name}. Start by introducing yourself and sharing one useful thing.`, tags: index % 2 ? ['learning', 'local'] : ['technology', 'design'], creatorId, createdAt: now }));
-const memberships = communities.flatMap((c, index) => [{ userId: c.creatorId, communityId: c.id }, ...(index === 0 ? [{ userId: 'u-bob', communityId: c.id }] : [])]);
+const memberships = communities.flatMap((c, index) => [{ userId: c.creatorId, communityId: c.id, role: 'owner' }, ...(index === 0 ? [{ userId: 'u-bob', communityId: c.id, role: 'member' }] : [])]);
 const posts = [
   { id: 'p-1', communityId: 'c-1', authorId: 'u-alice', title: 'What makes a tool feel trustworthy?', body: 'I keep coming back to the same three signals: it explains its choices, it fails visibly, and it leaves me in control. What signals do you look for?', url: '', kind: 'text', poll: null, pinned: true, locked: false, createdAt: now, updatedAt: now, deleted: false },
   { id: 'p-2', communityId: 'c-2', authorId: 'u-bob', title: 'The two-minute reset that actually stuck', body: 'Before closing my laptop, I write the next physical action on a card. It is tiny, but tomorrow-me always knows where to begin.', url: '', kind: 'text', createdAt: new Date(Date.now() - 3600000).toISOString(), updatedAt: now, deleted: false },
